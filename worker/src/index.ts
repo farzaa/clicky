@@ -19,6 +19,11 @@ interface Env {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    const isKnownRoute = ["/chat", "/tts", "/transcribe-token"].includes(url.pathname);
+
+    if (!isKnownRoute) {
+      return new Response("Not found", { status: 404 });
+    }
 
     if (request.method !== "POST") {
       return new Response("Method not allowed", { status: 405 });
