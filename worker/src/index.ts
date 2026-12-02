@@ -66,7 +66,9 @@ async function handleChat(request: Request, env: Env): Promise<Response> {
     console.error(`[/chat] Anthropic API error ${response.status}: ${errorBody}`);
     return new Response(errorBody, {
       status: response.status,
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": response.headers.get("content-type") || "application/json",
+      },
     });
   }
 
@@ -95,7 +97,9 @@ async function handleTranscribeToken(env: Env): Promise<Response> {
     console.error(`[/transcribe-token] AssemblyAI token error ${response.status}: ${errorBody}`);
     return new Response(errorBody, {
       status: response.status,
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": response.headers.get("content-type") || "application/json",
+      },
     });
   }
 
@@ -128,7 +132,9 @@ async function handleTTS(request: Request, env: Env): Promise<Response> {
     console.error(`[/tts] ElevenLabs API error ${response.status}: ${errorBody}`);
     return new Response(errorBody, {
       status: response.status,
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": response.headers.get("content-type") || "application/json",
+      },
     });
   }
 
